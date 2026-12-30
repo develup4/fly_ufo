@@ -5,6 +5,7 @@ name: Deploy web to GitHub Pages
 on:
   push:
     branches: [master]
+  pull_request:   # PR에서는 빌드만 확인하고 배포하지 않는다
   workflow_dispatch:
 
 permissions:
@@ -13,7 +14,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -40,12 +41,15 @@ jobs:
         working-directory: port
         run: ./build.sh web
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: port/build/www
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
