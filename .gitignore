@@ -1,0 +1,19 @@
+# Unity caches (Unity rebuilds these when the project is opened)
+/unity/Library/
+/unity/Temp/
+/unity/obj/
+*.pidb
+*.suo
+*.userprefs
+
+# port build output
+/port/build/
+/port/node_modules/
+
+# signing keys must never be committed
+*.jks
+*.keystore
+
+.DS_Store
+Thumbs.db
+__pycache__/

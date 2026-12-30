@@ -1,0 +1,53 @@
+{
+ "0e1203edacc9eeb4b82fbc631dd4bdf7": {
+  "other": "Assets/JMO Assets/Cartoon FX/Mesh/CFX_Mesh_CharacterAura.fbx"
+ },
+ "1b3dc54f924693f41b5cbecb267e647a": {
+  "cs": "UISprite"
+ },
+ "1fdca5042b1d12a4890ec1bd4f04290d": {
+  "cs": "UIButton"
+ },
+ "2a92b5d748695fd44aac9feef17ba415": {
+  "cs": "UICamera"
+ },
+ "2c5ecb5660b11414fb042fb826e03b73": {
+  "cs": "UIRoot"
+ },
+ "4271d0dec29cc9845a75627e88f762af": {
+  "cs": "UIImageButton"
+ },
+ "4d0c51bb0b6e93049af5e88f93826e3b": {
+  "cs": "UIAtlas"
+ },
+ "645a11d137d568d4bb4e5e97f259a333": {
+  "other": "Assets/JMO Assets/Cartoon FX/Mesh/CFX_Mesh_Circular2.FBX"
+ },
+ "6c20815eb3063c24290a61b7020a1836": {
+  "cs": "UISlider"
+ },
+ "6fd2e8874f60266498a388d7229a1bac": {
+  "cs": "CFX_AutoDestructShuriken"
+ },
+ "7d44bc69c2ca5f943b845318866dc1bd": {
+  "cs": "UIPlaySound"
+ },
+ "ae942c9068183dc40a9d01f648273726": {
+  "cs": "UIPanel"
+ },
+ "bccaaca1f83315c4aad8d95e28fd9149": {
+  "shader": "Cartoon FX/Mobile Particles Additive Alpha8"
+ },
+ "be10cbaaf1096094ca8285024d49002e": {
+  "cs": "SpringPanel"
+ },
+ "c2255468ea97f384a9ebbb13e497e050": {
+  "cs": "CFX_LightIntensityFade"
+ },
+ "e4c4ff40739c7904ca26c14ffbdc4176": {
+  "cs": "UIButtonMessage"
+ },
+ "e75727d9555d9d14ca51d91908c681bc": {
+  "shader": "Unlit/Transparent Colored"
+ }
+}
