@@ -1,0 +1,8 @@
+{
+  "name": "fly-ufo-port",
+  "private": true,
+  "dependencies": {
+    "@fontsource/jua": "6.0.1",
+    "planck": "1.4.2"
+  }
+}
