@@ -1,0 +1,24 @@
+# original/ 은 2026-12-29까지 손으로 작성한 원본을 그대로 보관한 곳이다 (태그 original = 62d54ec).
+# 이 폴더가 조금이라도 바뀌면 이 검사가 실패한다. 원본을 고쳐야 한다면 바깥 폴더에 새 버전으로 만든다.
+name: Protect original
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  original-unchanged:
+    name: original 폴더는 바꾸지 않기
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: original/ 이 원본과 똑같은지 확인
+        run: |
+          expected=03b05665f9d0d76ada146f83f4c2b2fe6403edc2
+          actual=$(git rev-parse HEAD:original 2>/dev/null || echo missing)
+          if [ "$actual" != "$expected" ]; then
+            echo "::error::original/ 이 2026-12-29까지의 원본과 달라졌습니다. 이 폴더는 고치지 말고, 바뀐 내용은 바깥 폴더에 두세요."
+            git diff --stat "$expected" HEAD:original 2>/dev/null || true
+            exit 1
+          fi
+          echo "original/ 은 원본 그대로입니다 ($actual)"
