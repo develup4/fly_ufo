@@ -168,7 +168,7 @@ class Tex{constructor(x,white){this.x=x;this.white=white;this.w=x.w;this.h=x.h;t
   else gl.bindTexture(gl.TEXTURE_2D,this.id)}}
 function getTex(x,white=false){const k=x.tex+(white?'#':'');let t=texs.get(k);if(!t)texs.set(k,t=new Tex(x,white));return t}
 const WHITE={x:{},w:1,h:1,id:null,bind(){if(!this.id){this.id=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.id);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)}else gl.bindTexture(gl.TEXTURE_2D,this.id)}};
-function initGL(c){cv=c;gl=c.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+function initGL(c){cv=c;gl=c.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});if(!gl)throw Object.assign(Error('WebGL2 is not available'),{code:'NO_WEBGL2'});const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
  prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,`#version 300 es
 in vec2 p;in vec2 t;in vec4 c;out vec2 vt;out vec4 vc;void main(){gl_Position=vec4(p,0.,1.);vt=t;vc=c;}`));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,`#version 300 es
 precision mediump float;in highp vec2 vt;in vec4 vc;uniform sampler2D s;out vec4 o;void main(){o=texture(s,vt)*vc;}`));
