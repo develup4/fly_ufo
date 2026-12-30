@@ -1,0 +1,55 @@
+# master에 올라온 원작(unity/)과 2.x 소스(port/)로 웹 버전을 빌드해 GitHub Pages에 배포한다.
+# 저장소 Settings > Pages > Build and deployment > Source 를 "GitHub Actions"로 한 번 바꿔야 동작한다.
+name: Deploy web to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: port/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: port/package-lock.json
+      - name: Install build tools
+        working-directory: port
+        run: |
+          pip install -r requirements.txt
+          npm ci
+      - name: Build web version
+        working-directory: port
+        run: ./build.sh web
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: port/build/www
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -26,7 +26,13 @@ UFO에는 **좌우에 엔진**이 있습니다. 양쪽의 힘이 균일하지 �
 ![image](https://user-images.githubusercontent.com/8960704/223045256-f21e262d-9f34-47b1-975b-d1c25e1bfe09.png)
 
 
-## 게임 설치 방법
+## 실행 방법
+### 브라우저 (2.1)
+**[▶ 브라우저에서 바로 하기](https://develup4.github.io/fly_ufo/)** (PC, 안드로이드, 아이폰)
+
+WebGL2를 지원하는 최신 브라우저가 필요합니다. 폰은 화면 아래 좌우 버튼을 누르면 되고, PC에서는 **← → 키(또는 A, D)** 가 좌우 버튼 대신입니다. 두 키를 함께 누르면 양쪽 엔진이 켜지고, 한 키를 두 번 빠르게 누르면 드리프트합니다. 메뉴는 마우스로 누르세요. 점수와 저장은 그 브라우저에만 남습니다.
+
+### 안드로이드 APK
 [`release/FlyUFO-2.1.apk`](release/FlyUFO-2.1.apk)를 안드로이드 기기에 받아 실행하면 설치됩니다. Android 7.0 이상이 필요합니다.
 
 | 버전 | 파일 | 대상 |
@@ -74,7 +80,7 @@ UFO에는 **좌우에 엔진**이 있습니다. 양쪽의 힘이 균일하지 �
 unity/              2013년 원작 Unity 4.3 프로젝트
   Assets/             씬, 스크립트(C#), 그림, 소리
   ProjectSettings/
-port/               2.x 버전 소스
+port/               2.x 버전 소스 (웹과 APK가 같은 코드)
   build.sh            전체 빌드 (unity/ → 웹 페이지 → APK)
   runtime/            Unity API를 흉내 낸 작은 실행 환경 (WebGL2, planck.js)
   game/               게임별 코드
@@ -88,6 +94,7 @@ port/               2.x 버전 소스
   test/               화면 점검, 난이도 측정
 release/            설치용 APK (legacy/ 는 원작)
 docs/               README 이미지
+.github/workflows/  웹 버전을 GitHub Pages에 배포 (pages.yml)
 ```
 
 ### 유료 에셋
@@ -112,6 +119,8 @@ KEYSTORE=/절대경로/release.jks KEYSTORE_PASS=비밀번호 ./build.sh
 
 서명 키는 레포에 올리지 않습니다. 새 버전을 낼 때는 `android/make.sh`의 `VC`와 `VN`을 올리세요.
 
+웹 버전만 브라우저로 확인하려면 `./build.sh web` 후 `python3 -m http.server -d build/www` 를 실행하고 http://localhost:8000 을 여세요.
+
 테스트는 `build.sh` 실행 후에 돌립니다. 처음 한 번 `playwright install chromium`이 필요합니다.
 
 ```bash
@@ -119,6 +128,9 @@ python3 test/run.py test/smoke.py     # 아이템, 하트, 저장, 일시정지
 python3 test/run.py test/menus.py     # 메뉴 화면 캡처 (build/shots)
 python3 test/run.py test/balance.py   # 비행 방식별 평균 거리
 ```
+
+## 웹 배포
+`master`에 push하면 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)이 `port/`로 웹 버전을 빌드해 GitHub Pages에 올립니다. 처음 한 번은 저장소 **Settings > Pages > Build and deployment > Source**를 **GitHub Actions**로 바꿔야 합니다. Actions 탭의 "Deploy web to GitHub Pages"에서 직접 다시 돌릴 수도 있습니다.
 
 ## 개발 배경
 이 게임은 2013년 개발된 Unity 3D 엔진으로 작성된 캐쥬얼한 Mobile Game입니다. 삼성 소프트웨어 멤버십의 프로젝트로 시작된 프로젝트로 안드로이드 기기를 타겟으로 개발된 모바일 게임입니다. 세 명의 프로그래머🧑‍💻, 한 명의 기획자🧑‍💼 그리고 가장 힘든 작업을 진행해 준 한 명의 디자이너👩‍🎨에 의해 두 달만에 개발되었습니다. 2023년 3월에도 잘 실행이 되었고, 2026년에는 최신 기기에서도 돌아가도록 옮겼습니다. 부디 잘 즐겨주세요!
