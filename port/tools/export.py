@@ -14,6 +14,8 @@ for d,_,fs in os.walk(root+'/Assets'):
             p=os.path.join(d,f)
             m=re.search(r'guid: ([0-9a-f]{32})',open(p,errors='replace').read())
             if m: guid2path[m.group(1)]=p[:-5]
+# names of NGUI / 2D Toolkit / Cartoon FX scripts and shaders; the packages themselves are not in this repo
+THIRD=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'third_party.json')))
 def swap(b): return ''.join('%x%x'%(x&15,x>>4) for x in b)
 DROP={'m_ObjectHideFlags','m_PrefabParentObject','m_PrefabInternal','m_EditorHideFlags','m_EditorClassIdentifier','m_CastShadows','m_ReceiveShadows','m_LightmapIndex','m_LightmapTilingOffset','m_SubsetIndices','m_StaticBatchRoot','m_UseLightProbes','m_LightProbeAnchor','m_ScaleInLightmap','m_Icon','m_NavMeshLayer','m_StaticEditorFlags','m_TagString_','serializedVersion','rolloffCustomCurve','panLevelCustomCurve','spreadCustomCurve','m_LocalEulerAnglesHint'}
 SKIP={'PrefabInstance','Prefab','OcclusionCullingSettings','RenderSettings','HaloManager','LightmapSettings','NavMeshSettings','FlareLayer','GUILayer','SceneSettings','GameManager','AudioListener'}
@@ -75,7 +77,10 @@ def refs(v):
         for x in v: refs(x)
 def need(g):
     if g in files or g in res or g in missing: return
-    if g not in guid2path: missing.add(g); return
+    if g not in guid2path:
+        if g in THIRD: res[g]=dict(THIRD[g])
+        else: missing.add(g)
+        return
     p=guid2path[g]; e=p.rsplit('.',1)[-1].lower(); rel=os.path.relpath(p,root)
     if e in('prefab','asset','mat','anim','controller'): files[g]=None; todo.append(g)
     elif e=='cs': res[g]={'cs':os.path.basename(p)[:-3]}

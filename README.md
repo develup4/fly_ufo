@@ -90,6 +90,9 @@ release/            설치용 APK (legacy/ 는 원작)
 docs/               README 이미지
 ```
 
+### 유료 에셋
+재배포할 수 없는 유료 에셋은 레포에서 뺐습니다. Cartoon FX는 새 버전의 이펙트가 쓰는 파일만 남겼습니다. `port/` 빌드에는 영향이 없습니다. `unity/`를 Unity에서 열려면 NGUI 3.0.8과 Cartoon FX 1·2를 직접 구해 임포트해야 합니다.
+
 ## 빌드 방법
 Ubuntu/Debian 기준입니다. Unity는 필요 없습니다.
 
