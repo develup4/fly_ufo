@@ -8,4 +8,9 @@ async function boot(g){game=g;const cvs=document.getElementById('c'),bar=documen
  cvs.addEventListener('touchstart',e=>ev(0,e),o);cvs.addEventListener('touchmove',e=>ev(1,e),o);cvs.addEventListener('touchend',e=>ev(3,e),o);cvs.addEventListener('touchcancel',e=>ev(3,e),o);
  let md=false;cvs.addEventListener('mousedown',e=>{md=true;AC.resume();touchEv(0,'m',e.clientX,e.clientY)});addEventListener('mousemove',e=>{if(md)touchEv(1,'m',e.clientX,e.clientY)});addEventListener('mouseup',e=>{if(md){md=false;touchEv(3,'m',e.clientX,e.clientY)}});
  const vis=()=>{paused=document.hidden;live.clear();if(paused)AC.suspend();else{AC.resume();last=performance.now()}};document.addEventListener('visibilitychange',vis);
+  // PC: ← → (또는 A, D) 키를 화면 왼쪽/오른쪽 터치로 바꿔 엔진을 켠다. 둘 다 누르면 양쪽 엔진, 두 번 빠르게 누르면 드리프트
+ const keyT=new Set(),kx={ArrowLeft:.25,ArrowRight:.75,KeyA:.25,KeyD:.75};let scene=g.first;const ls=loadScene;loadScene=n=>{scene=n;keyT.clear();ls(n)};
+ addEventListener('keydown',e=>{const f=kx[e.code];if(f===undefined||e.repeat||scene!=='InGame')return;e.preventDefault();if(AC.state!=='running')AC.resume();const id='k'+f;if(keyT.has(id))return;keyT.add(id);touchEv(0,id,innerWidth*f,innerHeight*.6)});
+ addEventListener('keyup',e=>{const f=kx[e.code];if(f===undefined)return;const id='k'+f;if(keyT.delete(id))touchEv(3,id,innerWidth*f,innerHeight*.6)});
+ addEventListener('blur',()=>{for(const id of keyT)touchEv(3,id,innerWidth*(id==='k0.25'?.25:.75),innerHeight*.6);keyT.clear()});
  document.getElementById('l').remove();physReset();loadScene(g.first);window.READY=true;last=performance.now();requestAnimationFrame(frame)}
