@@ -3,6 +3,8 @@ import json,os,re,shutil
 from PIL import Image
 P=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; T=os.path.dirname(P[:-1])+'/'
 R=T+'unity/'; B=P+'build/'; out=B+'www'; shutil.rmtree(out,ignore_errors=True); os.makedirs(out+'/a')
+# lossless WebP: the same pixels as PNG, about a third smaller to download
+def save(im,path): im.save(path,'WEBP',lossless=True,quality=80,method=5)
 b=json.load(open(B+'scenes.json'))
 # the project was last saved with the English art; point it back to the Korean originals
 names={}
@@ -69,7 +71,7 @@ for i,x in b['res'].items():
             k=koach+os.path.basename(p); im=Image.open(k if '/AchievementMessage/Message/' in p and os.path.exists(k) else R+p); 
             gray='grayScaleToAlpha: 1' in open(R+p+'.meta',errors='replace').read()
             if gray: a=im.convert('L'); im=im.convert('RGB').convert('RGBA'); im.putalpha(a)
-            im=im.convert('RGBA'); dst='a/%d.png'%n; im.save(out+'/'+dst,optimize=False); used[p]=(dst,)+im.size
+            im=im.convert('RGBA'); dst='a/%d.webp'%n; save(im,out+'/'+dst); used[p]=(dst,)+im.size
         else:
             dst='a/%d%s'%(n,os.path.splitext(p)[1].lower()); shutil.copy(R+p,out+'/'+dst); used[p]=(dst,)
     u=used[p]
@@ -79,7 +81,7 @@ for i,x in b['res'].items():
 KEEP={}
 b['paths']=KEEP
 json.dump(b,open(out+'/data.json','w'),ensure_ascii=False,separators=(',',':'))
-js='\n'.join(open(P+f).read() for f in('runtime/unity.js','runtime/comps.js','game/ufo.js','build/scripts.js','game/patch.js','game/meta.js','game/level.js','runtime/boot.js'))+'\nboot('+'UFOGame'+').catch(e=>{console.error(e.stack);const l=document.getElementById("l");if(l)l.remove();const p=document.createElement("p");p.style.cssText="position:fixed;top:40%;left:8%;right:8%;text-align:center;color:#fff;font:16px/1.6 sans-serif";p.textContent=e.code==="NO_WEBGL2"?"이 브라우저에서는 게임 화면을 그릴 수 없어요 (WebGL2 필요). 최신 크롬, 엣지, 사파리, 파이어폭스에서 열어 주세요. 그래도 안 되면 브라우저 설정에서 하드웨어 가속을 켜 주세요.":"게임을 불러오지 못했어요. 새로고침해 보세요. ("+e.message+")";document.body.appendChild(p)});'
+js='\n'.join(open(P+f).read() for f in('runtime/unity.js','runtime/comps.js','game/ufo.js','build/scripts.js','game/patch.js','game/meta.js','game/level.js','game/guide.js','runtime/boot.js'))+'\nboot('+'UFOGame'+').catch(e=>{console.error(e.stack);for(const i of["l","m"]){const l=document.getElementById(i);if(l)l.remove()}const p=document.createElement("p");p.style.cssText="position:fixed;top:40%;left:8%;right:8%;text-align:center;color:#fff;font:16px/1.6 sans-serif";p.textContent=e.code==="NO_WEBGL2"?"이 브라우저에서는 게임 화면을 그릴 수 없어요 (WebGL2 필요). 최신 크롬, 엣지, 사파리, 파이어폭스에서 열어 주세요. 그래도 안 되면 브라우저 설정에서 하드웨어 가속을 켜 주세요.":"게임을 불러오지 못했어요. 새로고침해 보세요. ("+e.message+")";document.body.appendChild(p)});'
 open(out+'/game.js','w').write(js); shutil.copy(P+'node_modules/planck/dist/planck.min.js',out)
-open(out+'/index.html','w').write('''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>%s</title><style>html,body{margin:0;height:100%%;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}#l{position:fixed;left:25%%;right:25%%;top:50%%;height:6px;background:#333;border-radius:3px}#b{height:100%%;width:0;background:#4cc3f5;border-radius:3px}</style><canvas id="c"></canvas><div id="l"><div id="b"></div></div><script src="planck.min.js"></script><script src="game.js"></script></html>'''%'Fly UFO')
+open(out+'/index.html','w').write('''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>%s</title><style>html,body{margin:0;height:100%%;background:#000;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}#l{position:fixed;left:25%%;right:25%%;top:50%%;height:6px;background:#333;border-radius:3px}#b{height:100%%;width:0;background:#4cc3f5;border-radius:3px}#m{position:fixed;left:0;right:0;top:calc(50%% + 18px);text-align:center;color:#b9d6e6;font:15px/1.5 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}</style><canvas id="c"></canvas><div id="l"><div id="b"></div></div><div id="m">불러오는 중</div><script src="planck.min.js"></script><script src="game.js"></script></html>'''%'Fly UFO')
 print('built',out)

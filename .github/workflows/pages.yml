@@ -40,6 +40,9 @@ jobs:
       - name: Build web version
         working-directory: port
         run: ./build.sh web
+      - name: Play through the built game without a browser
+        working-directory: port
+        run: node test/play.mjs
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3

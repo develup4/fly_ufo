@@ -1,7 +1,7 @@
 # items, hearts, pause, revive, saving
 ev(open(P+'test/bot.js').read()+';0')
 def ok(n,c): print('OK ' if c else 'FAIL',n)
-ev("localStorage.clear();meta=new Meta();Object.assign(meta.s,{coin:9000});meta.s.equip={boost:1,magnet:1,shield:1,revive:1};nextScene='FlightReady';0"); run(.3)
+ev("localStorage.clear();meta=new Meta();Object.assign(meta.s,{coin:9000,help:1});meta.s.equip={boost:1,magnet:1,shield:1,revive:1};nextScene='FlightReady';0"); run(.3)
 h=ev("meta.s.heart"); ev("GameObject.Find('FlightStart').SendMessage('FlyStart')"); run(.2)
 ok('heart/coins spent',ev("meta.s.heart")==h-1 and ev("meta.s.coin")==9000-3900 and ev("game.scene")=='InGame')
 run(5.2); ok('boost+magnet on',ev("GameObject.Find('UFO').map.UFO.m_bBoosterMode && GameObject.Find('MagnetCollider').map.CircleCollider2D._en!==false"))
