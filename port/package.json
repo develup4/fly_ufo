@@ -4,5 +4,8 @@
   "dependencies": {
     "@fontsource/jua": "6.0.1",
     "planck": "1.4.2"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
   }
 }
